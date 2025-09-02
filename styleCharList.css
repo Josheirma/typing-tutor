@@ -1,0 +1,22 @@
+/* Make padding calculations more predictable */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'monospace', 'Courier New', Courier;
+  margin: 0; /* remove default body margin */
+  padding: 0;
+}
+
+/* Grid container for your checkboxes / radios */
+#listItem {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(35px, 1fr)); /* min width 50px, flexible */
+  gap: 10px 10px;         /* row gap / column gap */
+  align-items: center;
+  justify-content: start; /* align grid to the left padding */
+           /* uniform padding top/right/bottom/left */
+  width: 100%;
+text-align: center;
+}
