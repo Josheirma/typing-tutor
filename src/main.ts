@@ -3,4 +3,4 @@
     import {createLetterList} from './script2.js'
 
     
-    //createLetterList();
+    createLetterList();

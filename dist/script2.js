@@ -49,7 +49,6 @@ export function createLetterList() {
         checkbox.name = "character";
         checkbox.id = `${obj.key}`;
         checkbox.className = "checkboxes";
-        ///
         checkbox.addEventListener('change', () => {
             if (checkbox.checked) {
                 if (arrOfChosenTextboxes.length > 9) {
@@ -71,14 +70,11 @@ export function createLetterList() {
                 localStorage.setItem("checkMarksMArked", JSON.stringify(arrOfChosenTextboxes));
             }
         });
-        ///
         // Append label + radio to the pair
         pair.appendChild(label);
         pair.appendChild(checkbox);
         // Append the pair to the container div
         listItem.appendChild(pair);
     });
-    // Append the container div to wrapper
-    //wrapper.appendChild(listItem);
 }
 //# sourceMappingURL=script2.js.map

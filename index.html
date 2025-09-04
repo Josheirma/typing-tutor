@@ -5,16 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Typing</title>
      <link rel="stylesheet" href="styles.css" />
-     
-     
-    <style>
-      
-    </style>
   </head>
-  
-  
-  
-  
   <body>
     <script type = "module" src="./dist/main-first-page.js"></script>
     <div id="startWrapper">
@@ -30,12 +21,18 @@
 
     <audio id="beepSound" src="./sounds/beep.wav" preload="auto"></audio>
     <audio id="buzzSound" src="./sounds/buzz.mp3" preload="auto"></audio>
-
-    
-    
-     
-
   </body>
 </html>
 
 
+<script>
+const params = new URLSearchParams(window.location.search);
+const key = params.get("key");
+if(key === "bypass"){
+  const startWrapper = document.getElementById("startWrapper");
+  const container = document.getElementById("container")
+  startWrapper.style.display = "none"
+  container.style.display = "block"
+}
+console.log("key", key)
+</script>

@@ -67,10 +67,8 @@ export function createLetterList(): void {
     checkbox.name = "character";
     checkbox.id = `${obj.key}`;
     checkbox.className = "checkboxes"
-    ///
-
-    
-  checkbox.addEventListener('change', () => {
+  
+    checkbox.addEventListener('change', () => {
     if (checkbox.checked){
         if(arrOfChosenTextboxes.length > 9){
           checkbox.checked = false;
@@ -90,15 +88,7 @@ export function createLetterList(): void {
         console.log(arrOfChosenTextboxes) 
         localStorage.setItem("checkMarksMArked", JSON.stringify(arrOfChosenTextboxes) )
       }
-        
-
-      
-    
-  });
-
-
-    ///
-
+    });
     // Append label + radio to the pair
     pair.appendChild(label);
     pair.appendChild(checkbox);
@@ -106,7 +96,4 @@ export function createLetterList(): void {
     // Append the pair to the container div
     listItem!.appendChild(pair);
   });
-
-  // Append the container div to wrapper
-  //wrapper.appendChild(listItem);
 }

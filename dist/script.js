@@ -1,3 +1,4 @@
+var _a;
 const beepSound = document.getElementById("beepSound");
 const buzzSound = document.getElementById("buzzSound");
 const myInput = document.getElementById("myInput");
@@ -12,8 +13,11 @@ let numberWrong = 0;
 let wrongcounter = 0;
 let _number = Math.floor(Math.random() * 10);
 const symbolMap = { 0: "0", 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9" };
-//const symbolMap = { 0:")",1:"!",2:"@",3:"#",4:"$",5:"%",6:"^",7:"&",8:"*",9:"(" };
 const numberMap = Object.assign({}, symbolMap);
+console.log("test");
+if (startWrapper.style.display === "none") {
+    suppliedCharacter.textContent = (_a = symbolMap[_number]) !== null && _a !== void 0 ? _a : "";
+}
 // Unlock audio and show GUI
 startButton === null || startButton === void 0 ? void 0 : startButton.addEventListener("click", () => {
     var _a;
