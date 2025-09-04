@@ -1,0 +1,1 @@
+import {playBeep, playBuzz} from './script.js'
