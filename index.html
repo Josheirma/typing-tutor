@@ -26,6 +26,8 @@
 
 
 <script>
+
+//checks if from other page, if so shows startwrapper instead of startup
 const params = new URLSearchParams(window.location.search);
 const key = params.get("key");
 if(key === "bypass"){

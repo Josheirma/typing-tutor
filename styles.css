@@ -2,7 +2,7 @@
        body {
         display: flex;
         justify-content: center;
-        align-items: center;
+        
         height: 100vh;
         font-family: sans-serif;
       }
@@ -10,8 +10,12 @@
       #container {
         display: none; /* hidden until button pressed */
         text-align: center;
+        margin-top: 20rem;
       }
 
+      #startWrapper{
+        margin-top: 20rem;
+      }
       #startButton {
         padding: 10px 20px;
         font-size: 18px;
