@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Typing</title>
-     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <script type = "module" src="./dist/main-first-page.js"></script>
+    <script type="module" src="./dist/main-first-page.js"></script>
     <div id="startWrapper">
       <button id="startButton">Start</button>
     </div>
@@ -16,7 +16,9 @@
       <div id="suppliedCharacter"></div>
       <div><input id="myInput" type="text" /></div>
       <div><input id="messageInput" type="text" readonly /></div>
-       <div class="link-container"><a href="http://localhost/typing/index2.html">Select Keys</a></div>
+      <div class="link-container">
+        <a href="http://localhost/typing/index2.html">Select Keys</a>
+      </div>
     </div>
 
     <audio id="beepSound" src="./sounds/beep.wav" preload="auto"></audio>
@@ -24,17 +26,14 @@
   </body>
 </html>
 
-
 <script>
-
-//checks if from other page, if so shows startwrapper instead of startup
-const params = new URLSearchParams(window.location.search);
-const key = params.get("key");
-if(key === "bypass"){
-  const startWrapper = document.getElementById("startWrapper");
-  const container = document.getElementById("container")
-  startWrapper.style.display = "none"
-  container.style.display = "block"
-}
-console.log("key", key)
+  //checks if from other page, if so shows startwrapper instead of startup
+  const params = new URLSearchParams(window.location.search);
+  const key = params.get("key");
+  if (key === "bypass") {
+    const startWrapper = document.getElementById("startWrapper");
+    const container = document.getElementById("container");
+    startWrapper.style.display = "none";
+    container.style.display = "block";
+  }
 </script>

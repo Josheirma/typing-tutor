@@ -1,32 +1,108 @@
-
-
 type Item = { char: string };
 
-
+//selected keys for dispalying randomly
 const keys: { key: string }[] = [
-// Letters (lowercase)
-{ key: "a" }, { key: "b" }, { key: "c" }, { key: "d" }, { key: "e" }, { key: "f" }, { key: "g" },
-{ key: "h" }, { key: "i" }, { key: "j" }, { key: "k" }, { key: "l" }, { key: "m" }, { key: "n" },
-{ key: "o" }, { key: "p" }, { key: "q" }, { key: "r" }, { key: "s" }, { key: "t" }, { key: "u" },
-{ key: "v" }, { key: "w" }, { key: "x" }, { key: "y" }, { key: "z" },
+  // Letters (lowercase)
+  { key: "a" },
+  { key: "b" },
+  { key: "c" },
+  { key: "d" },
+  { key: "e" },
+  { key: "f" },
+  { key: "g" },
+  { key: "h" },
+  { key: "i" },
+  { key: "j" },
+  { key: "k" },
+  { key: "l" },
+  { key: "m" },
+  { key: "n" },
+  { key: "o" },
+  { key: "p" },
+  { key: "q" },
+  { key: "r" },
+  { key: "s" },
+  { key: "t" },
+  { key: "u" },
+  { key: "v" },
+  { key: "w" },
+  { key: "x" },
+  { key: "y" },
+  { key: "z" },
 
-// Letters (uppercase)
-{ key: "A" }, { key: "B" }, { key: "C" }, { key: "D" }, { key: "E" }, { key: "F" }, { key: "G" },
-{ key: "H" }, { key: "I" }, { key: "J" }, { key: "K" }, { key: "L" }, { key: "M" }, { key: "N" },
-{ key: "O" }, { key: "P" }, { key: "Q" }, { key: "R" }, { key: "S" }, { key: "T" }, { key: "U" },
-{ key: "V" }, { key: "W" }, { key: "X" }, { key: "Y" }, { key: "Z" },
+  // Letters (uppercase)
+  { key: "A" },
+  { key: "B" },
+  { key: "C" },
+  { key: "D" },
+  { key: "E" },
+  { key: "F" },
+  { key: "G" },
+  { key: "H" },
+  { key: "I" },
+  { key: "J" },
+  { key: "K" },
+  { key: "L" },
+  { key: "M" },
+  { key: "N" },
+  { key: "O" },
+  { key: "P" },
+  { key: "Q" },
+  { key: "R" },
+  { key: "S" },
+  { key: "T" },
+  { key: "U" },
+  { key: "V" },
+  { key: "W" },
+  { key: "X" },
+  { key: "Y" },
+  { key: "Z" },
 
-// Digits
-{ key: "0" }, { key: "1" }, { key: "2" }, { key: "3" }, { key: "4" },
-{ key: "5" }, { key: "6" }, { key: "7" }, { key: "8" }, { key: "9" },
+  // Digits
+  { key: "0" },
+  { key: "1" },
+  { key: "2" },
+  { key: "3" },
+  { key: "4" },
+  { key: "5" },
+  { key: "6" },
+  { key: "7" },
+  { key: "8" },
+  { key: "9" },
 
-// Printable symbols
-{ key: "!" }, { key: '"' }, { key: "#" }, { key: "$" }, { key: "%" },
-{ key: "&" }, { key: "'" }, { key: "(" }, { key: ")" }, { key: "*" }, { key: "+" },
-{ key: "," }, { key: "-" }, { key: "." }, { key: "/" }, { key: ":" }, { key: ";" },
-{ key: "<" }, { key: "=" }, { key: ">" }, { key: "?" }, { key: "@" }, { key: "[" },
-{ key: "\\" }, { key: "]" }, { key: "^" }, { key: "_" }, { key: "`" }, { key: "{" },
-{ key: "|" }, { key: "}" }, { key: "~" }
+  // Printable symbols
+  { key: "!" },
+  { key: '"' },
+  { key: "#" },
+  { key: "$" },
+  { key: "%" },
+  { key: "&" },
+  { key: "'" },
+  { key: "(" },
+  { key: ")" },
+  { key: "*" },
+  { key: "+" },
+  { key: "," },
+  { key: "-" },
+  { key: "." },
+  { key: "/" },
+  { key: ":" },
+  { key: ";" },
+  { key: "<" },
+  { key: "=" },
+  { key: ">" },
+  { key: "?" },
+  { key: "@" },
+  { key: "[" },
+  { key: "\\" },
+  { key: "]" },
+  { key: "^" },
+  { key: "_" },
+  { key: "`" },
+  { key: "{" },
+  { key: "|" },
+  { key: "}" },
+  { key: "~" },
 ];
 
 // // Common control/navigation keys
@@ -35,65 +111,68 @@ const keys: { key: string }[] = [
 // { key: "ArrowUp" }, { key: "ArrowDown" }, { key: "ArrowLeft" }, { key: "ArrowRight" },
 // { key: "Space" } // for completeness
 
-
-
-let arrOfChosenTextboxes: Array<string> = []
-const checkboxes = document.querySelectorAll<HTMLInputElement>('.checkboxes');
-
+//holds character values checked
+let arrOfChosenTextboxes: Array<string> = [];
+const checkboxes = document.querySelectorAll<HTMLInputElement>(".checkboxes");
 
 export function createLetterList(): void {
-  const wrapper = document.getElementById("wrapper");
-
-  if (!wrapper) return;
-
-  // ONE div container for all pairs
-  const listItem = document.getElementById("listItem")
-  //listItem.className = "listItem"; // grid container
-
-    // Loop through items
-    keys.forEach((obj, i) => {
+  //div container for all pairs
+  const listItem = document.getElementById("listItem");
+  // Loop through items
+  keys.forEach((obj, i) => {
     // Container for one label + radio pair
     const pair = document.createElement("div");
     pair.className = "pair";
-
     // Label first
     const label = document.createElement("label");
-    label.htmlFor = `char-${i}`;
     label.textContent = obj.key;
-
-    // Radio second
+    // Checkbox second
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.name = "character";
     checkbox.id = `${obj.key}`;
-    checkbox.className = "checkboxes"
-  
-    checkbox.addEventListener('change', () => {
-    if (checkbox.checked){
-        if(arrOfChosenTextboxes.length > 9){
-          checkbox.checked = false;
-          console.log(arrOfChosenTextboxes)
-          localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
-          return
-        }
-        else{
-          arrOfChosenTextboxes.push(checkbox.id)
-          console.log(arrOfChosenTextboxes)
-          localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
-        }
-      }
-      //is now unchecked
-      else if (!checkbox.checked){
-        arrOfChosenTextboxes = arrOfChosenTextboxes.filter(checked => checked !== checkbox.id)
-        console.log(arrOfChosenTextboxes) 
-        localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
-      }
-    });
+    checkbox.className = "checkboxes";
     // Append label + radio to the pair
     pair.appendChild(label);
     pair.appendChild(checkbox);
-
     // Append the pair to the container div
     listItem!.appendChild(pair);
+
+    //checkbox changed
+    checkbox.addEventListener("change", () => {
+      //is just checked
+      if (checkbox.checked) {
+        //already have 10 checked
+        if (arrOfChosenTextboxes.length > 9) {
+          //uncheck
+          checkbox.checked = false;
+          console.log(arrOfChosenTextboxes);
+          return;
+        }
+        //room for this check
+        else {
+          //push character
+          arrOfChosenTextboxes.push(checkbox.id);
+          console.log(arrOfChosenTextboxes);
+          //save
+          localStorage.setItem(
+            "checkMarksMarked",
+            JSON.stringify(arrOfChosenTextboxes)
+          );
+        }
+      }
+      //is just unchecked
+      else if (!checkbox.checked) {
+        //remove from array
+        arrOfChosenTextboxes = arrOfChosenTextboxes.filter(
+          (checked) => checked !== checkbox.id
+        );
+        console.log(arrOfChosenTextboxes);
+        //save
+        localStorage.setItem(
+          "checkMarksMarked",
+          JSON.stringify(arrOfChosenTextboxes)
+        );
+      }
+    });
   });
 }

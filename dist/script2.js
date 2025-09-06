@@ -1,3 +1,4 @@
+//selected keys for dispalying randomly
 const keys = [
     // Letters (lowercase)
     { key: "a" }, { key: "b" }, { key: "c" }, { key: "d" }, { key: "e" }, { key: "f" }, { key: "g" },
@@ -25,15 +26,12 @@ const keys = [
 // { key: "Shift" }, { key: "Control" }, { key: "Alt" }, { key: "Meta" },
 // { key: "ArrowUp" }, { key: "ArrowDown" }, { key: "ArrowLeft" }, { key: "ArrowRight" },
 // { key: "Space" } // for completeness
+//holds character values checked
 let arrOfChosenTextboxes = [];
 const checkboxes = document.querySelectorAll('.checkboxes');
 export function createLetterList() {
-    const wrapper = document.getElementById("wrapper");
-    if (!wrapper)
-        return;
-    // ONE div container for all pairs
+    //div container for all pairs
     const listItem = document.getElementById("listItem");
-    //listItem.className = "listItem"; // grid container
     // Loop through items
     keys.forEach((obj, i) => {
         // Container for one label + radio pair
@@ -41,40 +39,46 @@ export function createLetterList() {
         pair.className = "pair";
         // Label first
         const label = document.createElement("label");
-        label.htmlFor = `char-${i}`;
         label.textContent = obj.key;
-        // Radio second
+        // Checkbox second
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
-        checkbox.name = "character";
         checkbox.id = `${obj.key}`;
         checkbox.className = "checkboxes";
-        checkbox.addEventListener('change', () => {
-            if (checkbox.checked) {
-                if (arrOfChosenTextboxes.length > 9) {
-                    checkbox.checked = false;
-                    console.log(arrOfChosenTextboxes);
-                    localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
-                    return;
-                }
-                else {
-                    arrOfChosenTextboxes.push(checkbox.id);
-                    console.log(arrOfChosenTextboxes);
-                    localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
-                }
-            }
-            //is now unchecked
-            else if (!checkbox.checked) {
-                arrOfChosenTextboxes = arrOfChosenTextboxes.filter(checked => checked !== checkbox.id);
-                console.log(arrOfChosenTextboxes);
-                localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
-            }
-        });
         // Append label + radio to the pair
         pair.appendChild(label);
         pair.appendChild(checkbox);
         // Append the pair to the container div
         listItem.appendChild(pair);
+        //checkbox changed
+        checkbox.addEventListener('change', () => {
+            //is just checked
+            if (checkbox.checked) {
+                //already have 10 checked
+                if (arrOfChosenTextboxes.length > 9) {
+                    //uncheck
+                    checkbox.checked = false;
+                    console.log(arrOfChosenTextboxes);
+                    return;
+                }
+                //room for this check
+                else {
+                    //push character
+                    arrOfChosenTextboxes.push(checkbox.id);
+                    console.log(arrOfChosenTextboxes);
+                    //save
+                    localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
+                }
+            }
+            //is just unchecked
+            else if (!checkbox.checked) {
+                //remove from array
+                arrOfChosenTextboxes = arrOfChosenTextboxes.filter(checked => checked !== checkbox.id);
+                console.log(arrOfChosenTextboxes);
+                //save
+                localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
+            }
+        });
     });
 }
 //# sourceMappingURL=script2.js.map
