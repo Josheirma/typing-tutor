@@ -1,1 +1,1 @@
-{"version":3,"file":"main.js","sourceRoot":"","sources":["../src/main.ts"],"names":[],"mappings":"AACI,kDAAkD;AAClD,OAAO,EAAC,gBAAgB,EAAC,MAAM,cAAc,CAAA;AAG7C,gBAAgB,EAAE,CAAC"}
+{"version":3,"file":"main.js","sourceRoot":"","sources":["../src/main.ts"],"names":[],"mappings":"AACI,kDAAkD;AAClD,OAAO,EAAC,gBAAgB,EAAC,MAAM,cAAc,CAAA;AAG7C,gBAAgB,EAAE,CAAC","sourcesContent":["\r\n    //import {playBeep, playBuzz}  from './script2.js'\r\n    import {createLetterList} from './script2.js'\r\n\r\n    \r\n    createLetterList();\r\n"]}

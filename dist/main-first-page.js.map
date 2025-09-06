@@ -1,1 +1,1 @@
-{"version":3,"file":"main-first-page.js","sourceRoot":"","sources":["../src/main-first-page.ts"],"names":[],"mappings":"AAAA,OAAO,EAAC,QAAQ,EAAE,QAAQ,EAAC,MAAM,aAAa,CAAA"}
+{"version":3,"file":"main-first-page.js","sourceRoot":"","sources":["../src/main-first-page.ts"],"names":[],"mappings":"AAAA,OAAO,EAAC,QAAQ,EAAE,QAAQ,EAAC,MAAM,aAAa,CAAA","sourcesContent":["import {playBeep, playBuzz} from './script.js'"]}

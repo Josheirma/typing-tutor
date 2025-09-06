@@ -7,7 +7,7 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "ES6",
+    "module": "esnext",
     "target": "ES6",
     "types": [],
     // For nodejs:
@@ -41,7 +41,8 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
     "outDir": "dist",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "inlineSources": true
   },
   "include": ["src/**/*.ts"],
   "exclude": ["dist", "node_modules"]

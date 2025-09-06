@@ -73,20 +73,20 @@ export function createLetterList(): void {
         if(arrOfChosenTextboxes.length > 9){
           checkbox.checked = false;
           console.log(arrOfChosenTextboxes)
-          localStorage.setItem("checkMarksMArked", JSON.stringify(arrOfChosenTextboxes) )
+          localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
           return
         }
         else{
           arrOfChosenTextboxes.push(checkbox.id)
           console.log(arrOfChosenTextboxes)
-          localStorage.setItem("checkMarksMArked", JSON.stringify(arrOfChosenTextboxes) )
+          localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
         }
       }
       //is now unchecked
       else if (!checkbox.checked){
         arrOfChosenTextboxes = arrOfChosenTextboxes.filter(checked => checked !== checkbox.id)
         console.log(arrOfChosenTextboxes) 
-        localStorage.setItem("checkMarksMArked", JSON.stringify(arrOfChosenTextboxes) )
+        localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes) )
       }
     });
     // Append label + radio to the pair

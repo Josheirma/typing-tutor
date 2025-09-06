@@ -11,10 +11,20 @@ let audioUnlocked = false;
 let numberCorrect = 0;
 let numberWrong = 0;
 let wrongcounter = 0;
-let _number = Math.floor(Math.random() * 10);
-const symbolMap = { 0: "0", 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9" };
-const numberMap = Object.assign({}, symbolMap);
-console.log("test");
+let symbolMap = [];
+//let stringOfSymbolMap : string= ""
+let letterArraySize = 10;
+console.log(letterArraySize);
+if (!localStorage.getItem('checkMarksMarked')) {
+    symbolMap = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+}
+else {
+    const stringMap = localStorage.getItem("checkMarksMarked");
+    symbolMap = stringMap ? JSON.parse(stringMap) : [];
+    letterArraySize = symbolMap.length;
+}
+let _number = Math.floor(Math.random() * letterArraySize);
+//if there isnt showing a button
 if (startWrapper.style.display === "none") {
     suppliedCharacter.textContent = (_a = symbolMap[_number]) !== null && _a !== void 0 ? _a : "";
 }
@@ -23,7 +33,7 @@ startButton === null || startButton === void 0 ? void 0 : startButton.addEventLi
     var _a;
     // Unlock audio
     beepSound.play().then(() => beepSound.pause()).catch(() => { });
-    buzzSound.play().then(() => buzzSound.pause()).catch(() => { });
+    //buzzSound.play().then(() => buzzSound.pause()).catch(() => {});
     audioUnlocked = true;
     // Show GUI
     startWrapper.style.display = "none";
@@ -35,12 +45,13 @@ startButton === null || startButton === void 0 ? void 0 : startButton.addEventLi
 myInput.addEventListener("blur", () => setTimeout(() => myInput.focus(), 0));
 myInput.addEventListener("input", (event) => {
     var _a, _b;
+    console.log("symbol map:", symbolMap);
     myInput.value = "";
     // TypeScript sees `event` as generic Event.
     // Cast it to InputEvent
     const _inputEvent = event;
     const key = (_a = _inputEvent.data) !== null && _a !== void 0 ? _a : "";
-    if (key === numberMap[_number]) {
+    if (key === symbolMap[_number]) {
         numberCorrect++;
         messageInput.value = `Right: ${numberCorrect} - Wrong: ${numberWrong}`;
         playBeep();
@@ -54,7 +65,7 @@ myInput.addEventListener("input", (event) => {
         return;
     }
     if (wrongcounter === 0)
-        _number = Math.floor(Math.random() * 10);
+        _number = Math.floor(Math.random() * letterArraySize);
     else
         wrongcounter--;
     suppliedCharacter.textContent = (_b = symbolMap[_number]) !== null && _b !== void 0 ? _b : "";
