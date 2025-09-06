@@ -1,7 +1,6 @@
 //All the elements
 const beepSound = document.getElementById("beepSound") as HTMLAudioElement;
 const buzzSound = document.getElementById("buzzSound") as HTMLAudioElement;
-const myInput = document.getElementById("myInput") as HTMLInputElement;
 const messageInput = document.getElementById("messageInput") as HTMLInputElement;
 const suppliedCharacter = document.getElementById("suppliedCharacter");
 const container = document.getElementById("container");
@@ -47,15 +46,11 @@ startButton?.addEventListener("click", () => {
   container!.style.display = "block";
   // Initialize first number and focus
   suppliedCharacter!.textContent = symbolMap[_number] ?? "";
-  myInput.focus();
+  
 });
 
-myInput.addEventListener("input", (event: Event) => {
-  myInput.value = "";
-  // TypeScript sees `event` as generic Event.
-  // Cast it to InputEvent
-  const _inputEvent = event as InputEvent;
-  const key = _inputEvent.data ?? "";
+document.addEventListener("keydown", (event: KeyboardEvent) => {
+  const key = event.key
   if (key === symbolMap[_number]) {
     numberCorrect++;
     messageInput.value = `Right: ${numberCorrect} - Wrong: ${numberWrong}`;

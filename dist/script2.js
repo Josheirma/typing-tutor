@@ -1,25 +1,103 @@
 //selected keys for dispalying randomly
 const keys = [
     // Letters (lowercase)
-    { key: "a" }, { key: "b" }, { key: "c" }, { key: "d" }, { key: "e" }, { key: "f" }, { key: "g" },
-    { key: "h" }, { key: "i" }, { key: "j" }, { key: "k" }, { key: "l" }, { key: "m" }, { key: "n" },
-    { key: "o" }, { key: "p" }, { key: "q" }, { key: "r" }, { key: "s" }, { key: "t" }, { key: "u" },
-    { key: "v" }, { key: "w" }, { key: "x" }, { key: "y" }, { key: "z" },
+    { key: "a" },
+    { key: "b" },
+    { key: "c" },
+    { key: "d" },
+    { key: "e" },
+    { key: "f" },
+    { key: "g" },
+    { key: "h" },
+    { key: "i" },
+    { key: "j" },
+    { key: "k" },
+    { key: "l" },
+    { key: "m" },
+    { key: "n" },
+    { key: "o" },
+    { key: "p" },
+    { key: "q" },
+    { key: "r" },
+    { key: "s" },
+    { key: "t" },
+    { key: "u" },
+    { key: "v" },
+    { key: "w" },
+    { key: "x" },
+    { key: "y" },
+    { key: "z" },
     // Letters (uppercase)
-    { key: "A" }, { key: "B" }, { key: "C" }, { key: "D" }, { key: "E" }, { key: "F" }, { key: "G" },
-    { key: "H" }, { key: "I" }, { key: "J" }, { key: "K" }, { key: "L" }, { key: "M" }, { key: "N" },
-    { key: "O" }, { key: "P" }, { key: "Q" }, { key: "R" }, { key: "S" }, { key: "T" }, { key: "U" },
-    { key: "V" }, { key: "W" }, { key: "X" }, { key: "Y" }, { key: "Z" },
+    { key: "A" },
+    { key: "B" },
+    { key: "C" },
+    { key: "D" },
+    { key: "E" },
+    { key: "F" },
+    { key: "G" },
+    { key: "H" },
+    { key: "I" },
+    { key: "J" },
+    { key: "K" },
+    { key: "L" },
+    { key: "M" },
+    { key: "N" },
+    { key: "O" },
+    { key: "P" },
+    { key: "Q" },
+    { key: "R" },
+    { key: "S" },
+    { key: "T" },
+    { key: "U" },
+    { key: "V" },
+    { key: "W" },
+    { key: "X" },
+    { key: "Y" },
+    { key: "Z" },
     // Digits
-    { key: "0" }, { key: "1" }, { key: "2" }, { key: "3" }, { key: "4" },
-    { key: "5" }, { key: "6" }, { key: "7" }, { key: "8" }, { key: "9" },
+    { key: "0" },
+    { key: "1" },
+    { key: "2" },
+    { key: "3" },
+    { key: "4" },
+    { key: "5" },
+    { key: "6" },
+    { key: "7" },
+    { key: "8" },
+    { key: "9" },
     // Printable symbols
-    { key: "!" }, { key: '"' }, { key: "#" }, { key: "$" }, { key: "%" },
-    { key: "&" }, { key: "'" }, { key: "(" }, { key: ")" }, { key: "*" }, { key: "+" },
-    { key: "," }, { key: "-" }, { key: "." }, { key: "/" }, { key: ":" }, { key: ";" },
-    { key: "<" }, { key: "=" }, { key: ">" }, { key: "?" }, { key: "@" }, { key: "[" },
-    { key: "\\" }, { key: "]" }, { key: "^" }, { key: "_" }, { key: "`" }, { key: "{" },
-    { key: "|" }, { key: "}" }, { key: "~" }
+    { key: "!" },
+    { key: '"' },
+    { key: "#" },
+    { key: "$" },
+    { key: "%" },
+    { key: "&" },
+    { key: "'" },
+    { key: "(" },
+    { key: ")" },
+    { key: "*" },
+    { key: "+" },
+    { key: "," },
+    { key: "-" },
+    { key: "." },
+    { key: "/" },
+    { key: ":" },
+    { key: ";" },
+    { key: "<" },
+    { key: "=" },
+    { key: ">" },
+    { key: "?" },
+    { key: "@" },
+    { key: "[" },
+    { key: "\\" },
+    { key: "]" },
+    { key: "^" },
+    { key: "_" },
+    { key: "`" },
+    { key: "{" },
+    { key: "|" },
+    { key: "}" },
+    { key: "~" },
 ];
 // // Common control/navigation keys
 // { key: "Enter" }, { key: "Escape" }, { key: "Backspace" }, { key: "Tab" },
@@ -28,7 +106,7 @@ const keys = [
 // { key: "Space" } // for completeness
 //holds character values checked
 let arrOfChosenTextboxes = [];
-const checkboxes = document.querySelectorAll('.checkboxes');
+const checkboxes = document.querySelectorAll(".checkboxes");
 export function createLetterList() {
     //div container for all pairs
     const listItem = document.getElementById("listItem");
@@ -51,7 +129,7 @@ export function createLetterList() {
         // Append the pair to the container div
         listItem.appendChild(pair);
         //checkbox changed
-        checkbox.addEventListener('change', () => {
+        checkbox.addEventListener("change", () => {
             //is just checked
             if (checkbox.checked) {
                 //already have 10 checked
@@ -73,7 +151,7 @@ export function createLetterList() {
             //is just unchecked
             else if (!checkbox.checked) {
                 //remove from array
-                arrOfChosenTextboxes = arrOfChosenTextboxes.filter(checked => checked !== checkbox.id);
+                arrOfChosenTextboxes = arrOfChosenTextboxes.filter((checked) => checked !== checkbox.id);
                 console.log(arrOfChosenTextboxes);
                 //save
                 localStorage.setItem("checkMarksMarked", JSON.stringify(arrOfChosenTextboxes));
