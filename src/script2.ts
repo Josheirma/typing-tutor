@@ -1,109 +1,110 @@
 type Item = { char: string };
 
 //selected keys for dispalying randomly
-const keys: { key: string }[] = [
+const _keys: { key: string; shifted: "yes" | "no" }[] = [
   // Letters (lowercase)
-  { key: "a" },
-  { key: "b" },
-  { key: "c" },
-  { key: "d" },
-  { key: "e" },
-  { key: "f" },
-  { key: "g" },
-  { key: "h" },
-  { key: "i" },
-  { key: "j" },
-  { key: "k" },
-  { key: "l" },
-  { key: "m" },
-  { key: "n" },
-  { key: "o" },
-  { key: "p" },
-  { key: "q" },
-  { key: "r" },
-  { key: "s" },
-  { key: "t" },
-  { key: "u" },
-  { key: "v" },
-  { key: "w" },
-  { key: "x" },
-  { key: "y" },
-  { key: "z" },
+  { key: "a", shifted: "no" },
+  { key: "b", shifted: "no" },
+  { key: "c", shifted: "no" },
+  { key: "d", shifted: "no" },
+  { key: "e", shifted: "no" },
+  { key: "f", shifted: "no" },
+  { key: "g", shifted: "no" },
+  { key: "h", shifted: "no" },
+  { key: "i", shifted: "no" },
+  { key: "j", shifted: "no" },
+  { key: "k", shifted: "no" },
+  { key: "l", shifted: "no" },
+  { key: "m", shifted: "no" },
+  { key: "n", shifted: "no" },
+  { key: "o", shifted: "no" },
+  { key: "p", shifted: "no" },
+  { key: "q", shifted: "no" },
+  { key: "r", shifted: "no" },
+  { key: "s", shifted: "no" },
+  { key: "t", shifted: "no" },
+  { key: "u", shifted: "no" },
+  { key: "v", shifted: "no" },
+  { key: "w", shifted: "no" },
+  { key: "x", shifted: "no" },
+  { key: "y", shifted: "no" },
+  { key: "z", shifted: "no" },
 
   // Letters (uppercase)
-  { key: "A" },
-  { key: "B" },
-  { key: "C" },
-  { key: "D" },
-  { key: "E" },
-  { key: "F" },
-  { key: "G" },
-  { key: "H" },
-  { key: "I" },
-  { key: "J" },
-  { key: "K" },
-  { key: "L" },
-  { key: "M" },
-  { key: "N" },
-  { key: "O" },
-  { key: "P" },
-  { key: "Q" },
-  { key: "R" },
-  { key: "S" },
-  { key: "T" },
-  { key: "U" },
-  { key: "V" },
-  { key: "W" },
-  { key: "X" },
-  { key: "Y" },
-  { key: "Z" },
+  { key: "A", shifted: "yes" },
+  { key: "B", shifted: "yes" },
+  { key: "C", shifted: "yes" },
+  { key: "D", shifted: "yes" },
+  { key: "E", shifted: "yes" },
+  { key: "F", shifted: "yes" },
+  { key: "G", shifted: "yes" },
+  { key: "H", shifted: "yes" },
+  { key: "I", shifted: "yes" },
+  { key: "J", shifted: "yes" },
+  { key: "K", shifted: "yes" },
+  { key: "L", shifted: "yes" },
+  { key: "M", shifted: "yes" },
+  { key: "N", shifted: "yes" },
+  { key: "O", shifted: "yes" },
+  { key: "P", shifted: "yes" },
+  { key: "Q", shifted: "yes" },
+  { key: "R", shifted: "yes" },
+  { key: "S", shifted: "yes" },
+  { key: "T", shifted: "yes" },
+  { key: "U", shifted: "yes" },
+  { key: "V", shifted: "yes" },
+  { key: "W", shifted: "yes" },
+  { key: "X", shifted: "yes" },
+  { key: "Y", shifted: "yes" },
+  { key: "Z", shifted: "yes" },
 
   // Digits
-  { key: "0" },
-  { key: "1" },
-  { key: "2" },
-  { key: "3" },
-  { key: "4" },
-  { key: "5" },
-  { key: "6" },
-  { key: "7" },
-  { key: "8" },
-  { key: "9" },
+  { key: "0", shifted: "no" },
+  { key: "1", shifted: "no" },
+  { key: "2", shifted: "no" },
+  { key: "3", shifted: "no" },
+  { key: "4", shifted: "no" },
+  { key: "5", shifted: "no" },
+  { key: "6", shifted: "no" },
+  { key: "7", shifted: "no" },
+  { key: "8", shifted: "no" },
+  { key: "9", shifted: "no" },
 
   // Printable symbols
-  { key: "!" },
-  { key: '"' },
-  { key: "#" },
-  { key: "$" },
-  { key: "%" },
-  { key: "&" },
-  { key: "'" },
-  { key: "(" },
-  { key: ")" },
-  { key: "*" },
-  { key: "+" },
-  { key: "," },
-  { key: "-" },
-  { key: "." },
-  { key: "/" },
-  { key: ":" },
-  { key: ";" },
-  { key: "<" },
-  { key: "=" },
-  { key: ">" },
-  { key: "?" },
-  { key: "@" },
-  { key: "[" },
-  { key: "\\" },
-  { key: "]" },
-  { key: "^" },
-  { key: "_" },
-  { key: "`" },
-  { key: "{" },
-  { key: "|" },
-  { key: "}" },
-  { key: "~" },
+  { key: "!", shifted: "yes" },
+  { key: '"', shifted: "yes" },
+  { key: "#", shifted: "yes" },
+  { key: "$", shifted: "yes" },
+  { key: "%", shifted: "yes" },
+  { key: "&", shifted: "yes" },
+  { key: "'", shifted: "no" },
+  { key: "(", shifted: "yes" },
+  { key: ")", shifted: "yes" },
+  { key: "*", shifted: "yes" },
+  { key: "+", shifted: "yes" },
+  { key: ",", shifted: "no" },
+  { key: "-", shifted: "no" },
+  { key: ".", shifted: "no" },
+  { key: "/", shifted: "no" },
+  { key: ":", shifted: "yes" },
+  { key: ";", shifted: "no" },
+  { key: "<", shifted: "yes" },
+  { key: "=", shifted: "no" },
+  { key: ">", shifted: "yes" },
+  { key: "?", shifted: "yes" },
+  { key: "@", shifted: "yes" },
+  { key: "[", shifted: "no" },
+  { key: "\\", shifted: "no" },
+  { key: "]", shifted: "no" },
+  { key: "^", shifted: "yes" },
+  { key: "_", shifted: "yes" },
+  { key: "`", shifted: "no" },
+  { key: "{", shifted: "yes" },
+  { key: "|", shifted: "yes" },
+  { key: "}", shifted: "yes" },
+  { key: "~", shifted: "yes" },
 ];
+
 
 // // Common control/navigation keys
 // { key: "Enter" }, { key: "Escape" }, { key: "Backspace" }, { key: "Tab" },
@@ -112,14 +113,14 @@ const keys: { key: string }[] = [
 // { key: "Space" } // for completeness
 
 //holds character values checked
-let arrOfChosenTextboxes: Array<string> = [];
+let objOfChosenTextboxes: { key: string; shifted: "yes" | "no" }[] = []
 const checkboxes = document.querySelectorAll<HTMLInputElement>(".checkboxes");
 
 export function createLetterList(): void {
   //div container for all pairs
   const listItem = document.getElementById("listItem");
   // Loop through items
-  keys.forEach((obj, i) => {
+  _keys.forEach((obj, i) => {
     // Container for one label + radio pair
     const pair = document.createElement("div");
     pair.className = "pair";
@@ -129,7 +130,7 @@ export function createLetterList(): void {
     // Checkbox second
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    checkbox.id = `${obj.key}`;
+    checkbox.id = obj.key;
     checkbox.className = "checkboxes";
     // Append label + radio to the pair
     pair.appendChild(label);
@@ -142,35 +143,39 @@ export function createLetterList(): void {
       //is just checked
       if (checkbox.checked) {
         //already have 10 checked
-        if (arrOfChosenTextboxes.length > 9) {
+        if (objOfChosenTextboxes && objOfChosenTextboxes.length > 9) {
           //uncheck
           checkbox.checked = false;
-          console.log(arrOfChosenTextboxes);
+          console.log(objOfChosenTextboxes);
           return;
         }
         //room for this check
         else {
           //push character
-          arrOfChosenTextboxes.push(checkbox.id);
-          console.log(arrOfChosenTextboxes);
+          objOfChosenTextboxes.push({key: checkbox.id, shifted:obj.shifted});
+          console.log(objOfChosenTextboxes);
           //save
           localStorage.setItem(
             "checkMarksMarked",
-            JSON.stringify(arrOfChosenTextboxes)
+            JSON.stringify(objOfChosenTextboxes)
           );
         }
       }
       //is just unchecked
       else if (!checkbox.checked) {
         //remove from array
-        arrOfChosenTextboxes = arrOfChosenTextboxes.filter(
-          (checked) => checked !== checkbox.id
+        
+        objOfChosenTextboxes = objOfChosenTextboxes.filter(
+          (item) => item.key != obj.key
         );
-        console.log(arrOfChosenTextboxes);
+
+        //objOfChosenTextboxes = [...objOfChosenTextboxes, ...temp]
+
+        //console.log(objOfChosenTextboxes);
         //save
         localStorage.setItem(
           "checkMarksMarked",
-          JSON.stringify(arrOfChosenTextboxes)
+          JSON.stringify(objOfChosenTextboxes)
         );
       }
     });

@@ -12,13 +12,23 @@ let audioUnlocked = false;
 let numberCorrect = 0;
 let numberWrong = 0;
 let wrongcounter = 0;
-let symbolMap: Array<string> = [];
+let symbolMap: { key: string; shifted: "yes" | "no" }[]
 //default start of number of keys
 let letterArraySize = 10;
 //checks if player has picked keys on other html page
 if (!localStorage.getItem("checkMarksMarked")) {
   //default keys, when player hasn't chosen own keys
-  symbolMap = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+  symbolMap = [{ key: "0", shifted: "no" },
+  { key: "1", shifted: "no" },
+  { key: "2", shifted: "no" },
+  { key: "3", shifted: "no" },
+  { key: "4", shifted: "no" },
+  { key: "5", shifted: "no" },
+  { key: "6", shifted: "no" },
+  { key: "7", shifted: "no" },
+  { key: "8", shifted: "no" },
+  { key: "9", shifted: "no" },];
+
 } else {
   //player chose keys, that were saved to localstorage
   const stringMap = localStorage.getItem("checkMarksMarked");
@@ -29,7 +39,8 @@ if (!localStorage.getItem("checkMarksMarked")) {
 let _number = Math.floor(Math.random() * letterArraySize);
 //if there is no button, do initial get character to display
 if (startWrapper!.style.display === "none") {
-  suppliedCharacter!.textContent = symbolMap[_number] ?? "";
+  suppliedCharacter!.textContent = symbolMap[_number]?.key ?? "";
+  console.log("got here:!")
 }
 
 // Unlock audio and show GUI
@@ -45,13 +56,28 @@ startButton?.addEventListener("click", () => {
   startWrapper!.style.display = "none";
   container!.style.display = "block";
   // Initialize first number and focus
-  suppliedCharacter!.textContent = symbolMap[_number] ?? "";
-  
+  suppliedCharacter!.textContent = symbolMap[_number]?.key ?? "";
+  //console.log(suppliedCharacter?.textContent)
 });
 
 document.addEventListener("keydown", (event: KeyboardEvent) => {
-  const key = event.key
-  if (key === symbolMap[_number]) {
+  let key = event.key
+  // if(event.key === "Shift" && key === symbolMap[_number]?.key){
+  //   alert("shift")
+  // }
+  // if(event.key == "Shift"){
+  //   return
+  // }
+
+  if(event.shiftKey  && symbolMap[_number]?.shifted === "yes" && event.key === symbolMap[_number]?.key){
+    key = symbolMap[_number]!.key
+  }else if(event.shiftKey)
+  {
+    return
+  }
+
+  
+  if (key === symbolMap[_number]?.key) {
     numberCorrect++;
     messageInput.value = `Right: ${numberCorrect} - Wrong: ${numberWrong}`;
     playBeep();
@@ -67,7 +93,7 @@ document.addEventListener("keydown", (event: KeyboardEvent) => {
   //when correct answer
   if (wrongcounter === 0) {
     _number = Math.floor(Math.random() * letterArraySize);
-    suppliedCharacter!.textContent = symbolMap[_number] ?? "";
+    suppliedCharacter!.textContent = symbolMap[_number]?.key ?? "";
   } else {
     //when correct answer, decrements counter so that if zero, above, will display new character
     wrongcounter--;
